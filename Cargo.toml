@@ -1,0 +1,29 @@
+[package]
+name = "sk"
+version = "0.0.1"
+edition = "2024"
+description = "Shell kit for Wayland"
+license = "MPL-2.0"
+homepage = "https://github.com/HighOrderLogic/sk"
+include = ["src/", "examples/", "LICENSE"]
+
+[features]
+default = ["tokio-rt"]
+tokio-rt = ["dep:tokio"]
+
+[dependencies]
+anyrender = "0.15.1"
+anyrender_vello_gpu = "0.12.1"
+blitz-dom = { version = "0.3.0-beta.6", default-features = false }
+blitz-paint = { version = "0.3.0-beta.6", default-features = false }
+blitz-traits = "0.3.0-beta.6"
+dioxus-hooks = "0.8.0-alpha.4"
+dioxus-html = "0.8.0-alpha.4"
+dioxus-native-dom = { version = "0.8.0-alpha.4", default-features = false, features = ["svg", "system-fonts"] }
+dioxus-signals = "0.8.0-alpha.4"
+dioxus-vdom = "0.8.0-alpha.4"
+dioxus-vdom-macro = "0.8.0-alpha.4"
+peniko = "0.6.1"
+raw-window-handle = "0.6.2"
+sctk = { version = "0.21.1", package = "smithay-client-toolkit", default-features = false, features = ["calloop", "system"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "time"], optional = true }
